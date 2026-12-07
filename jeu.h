@@ -1,9 +1,10 @@
 #ifndef JEU_H
 #define JEU_H
 
-#define LIGNE 20
-#define COLONNE 30
+#define LIGNES 20
+#define COLONNES 30
 
-void initGrille(char grille[LIGNE][COLONNE]);
-void afficher(char grille[LIGNE][COLONNE]);
+void initGrille(char grille[LIGNES][COLONNES]);
+void afficher(char grille[LIGNES][COLONNES]);
+char lireCommandeNonBloquante(void);
 #endif

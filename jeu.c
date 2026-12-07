@@ -1,8 +1,9 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <conio.h>
 #include "jeu.h"
 
-void initGrille(char grille[LIGNE][COLONNE])
+void initGrille(char grille[LIGNES][COLONNES])
 {
     for (int i = 0; i < 20; i++) {
         for (int j = 0; j < 30; j++) {
@@ -15,7 +16,7 @@ void initGrille(char grille[LIGNE][COLONNE])
     }
 }
 
-void afficher(char grille[LIGNE][COLONNE])
+void afficher(char grille[LIGNES][COLONNES])
 {
     for (int j = 0; j < 32; j++) printf("-");
     printf("\n");
@@ -28,4 +29,11 @@ void afficher(char grille[LIGNE][COLONNE])
     }
     for (int j = 0; j < 32; j++) printf("-");
     printf("\n");
+}
+
+char lireCommandeNonBloquante(void) {
+    if (_kbhit()) {
+        return (char)_getch();
+    }
+    return 0;
 }
