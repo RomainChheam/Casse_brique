@@ -1,15 +1,14 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <conio.h>
 #include <windows.h>
 #include "jeu.h"
 
-int main(){
+int main(void) {
     char grille[LIGNES][COLONNES];
     int plat_x = 12;
     int largeur_plat = 6;
     int balle_x = 15, balle_y = 16;
     int dx = 1, dy = -1;
+    int score = 0, niveau = 1, tours = 0;
+    int vitesse = 100;
     int en_cours = 1;
 
     initGrille(grille);
@@ -19,7 +18,7 @@ int main(){
         for (int j = 0; j < largeur_plat; j++) grille[LIGNES - 1][plat_x + j] = '=';
         grille[balle_y][balle_x] = 'O';
 
-        afficher(grille);
+        afficher(grille, score, niveau);
 
         char cmd = lireCommandeNonBloquante();
         if (cmd == 's') en_cours = 0;
@@ -40,6 +39,7 @@ int main(){
         }
         if (grille[ny][nx] == '#') {
             grille[ny][nx] = ' ';
+            score += 10;
             dy = -dy;
             ny = balle_y + dy;
         }
@@ -54,7 +54,15 @@ int main(){
             balle_y = ny;
         }
 
-        Sleep(100);
+        tours++;
+        if (tours % 100 == 0) {
+            niveau++;
+            if (vitesse > 30) vitesse -= 15;
+        }
+
+        Sleep(vitesse);
     }
+
+    sauvegarderScore(score);
     return 0;
 }
