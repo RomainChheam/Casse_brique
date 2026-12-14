@@ -21,6 +21,7 @@
 *.vs/
 *.sln
 *.a
+*.txt
 
 # Ignore les dossiers de build
 Debug/
