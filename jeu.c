@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <windows.h>
+#include <conio.h>
 #include "jeu.h"
 
 void initGrille(char grille[LIGNES][COLONNES]) {
@@ -77,6 +78,12 @@ void afficher(char grille[LIGNES][COLONNES],
 
 
 char lireCommandeNonBloquante(void) {
+
+
+    //permet de ne pas garder les touches appuyer dans la console
+        while (_kbhit()) {
+        _getch();
+    }
 
     if (GetAsyncKeyState('S') & 0x8000)
         return 's';
